@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Form</title>
+</head>
+<body>
+<h1>Registro de alumno</h1>
+<form method="post" th:action="@{/ok}" th:object="${alumno}">
+    <input type="text" placeholder="Ingrese su nombre" th:field="*{nombre}" required="required"><br/>
+    <input type="text" placeholder="Ingrese su primer apellido" th:field="*{apellido1}" required="required"><br/>
+    <input type="text" placeholder="Ingrese su segundo apellido" th:field="*{apellido2}" required="required"><br/>
+    <input type="date" placeholder="Ingrese su fecha de nacimiento" th:field="*{fecha}" required="required"><br/>
+    <input type="text" placeholder="Ingrese su DNI" th:field="*{dni}" required="required"><br/>
+    <p th:if="${errorDni}" th:text="${errorDni}"></p>
+    <input type="submit" value="Registrar">
+</form>
+</body>
+</html>
