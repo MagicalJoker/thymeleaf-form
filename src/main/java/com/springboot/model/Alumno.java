@@ -1,12 +1,13 @@
 package com.springboot.model;
 
-import java.sql.Timestamp;
 import java.time.LocalDate;
+import org.springframework.format.annotation.DateTimeFormat;
 
 public class Alumno {
     private String nombre;
     private String apellido1;
     private String apellido2;
+    @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fecha;
     private String dni; //Debe ser validado. Ni idea de cómo pero hay que validarlo XD
 

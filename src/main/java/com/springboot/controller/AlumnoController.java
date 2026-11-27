@@ -24,9 +24,10 @@ public class AlumnoController {
             molde.addAttribute("errorDni", "DNI no válido");
             return "form";
         }
-        return "redirect:/todoEstaOk"; // o "todoEstaOk"
+        return "redirect:/ok";
     }
 
+    //Validación de DNI. NO NIE
     private boolean dniValido(String dni) {
         if (dni == null || !dni.matches("^[0-9]{8}[A-Za-z]$")) {
             return false;
