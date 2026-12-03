@@ -2,18 +2,44 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Form</title>
+    <title>Registro de Alumno</title>
 </head>
 <body>
 <h1>Registro de alumno</h1>
-<form method="post" th:action="@{/ok}" th:object="${alumno}">
-    <input type="text" placeholder="Ingrese su nombre" th:field="*{nombre}" required="required"><br/>
-    <input type="text" placeholder="Ingrese su primer apellido" th:field="*{apellido1}" required="required"><br/>
-    <input type="text" placeholder="Ingrese su segundo apellido" th:field="*{apellido2}" required="required"><br/>
-    <input type="date" placeholder="Ingrese su fecha de nacimiento" th:field="*{fecha}" required="required"><br/>
-    <input type="text" placeholder="Ingrese su DNI" th:field="*{dni}" required="required"><br/>
-    <p th:if="${errorDni}" th:text="${errorDni}"></p>
-    <input type="submit" value="Registrar">
+
+<!-- th:object="${alumno}" enlaza todo el formulario con el objeto Alumno enviado desde GET /registro -->
+<form method="post" th:action="@{/registro}" th:object="${alumno}">
+
+    <label for="nombre">Nombre:</label><br>
+    <input id="nombre" type="text" placeholder="Ingrese su nombre" th:field="*{nombre}" required><br><br>
+
+    <label for="apellido1">Primer apellido:</label><br>
+    <input id="apellido1" type="text" placeholder="Ingrese su primer apellido" th:field="*{apellido1}" required><br><br>
+
+    <label for="apellido2">Segundo apellido:</label><br>
+    <input id="apellido2" type="text" placeholder="Ingrese su segundo apellido" th:field="*{apellido2}" required><br><br>
+
+    <label for="fecha">Fecha de nacimiento:</label><br>
+    <input id="fecha" type="date" th:field="*{fecha}" required><br><br>
+
+    <!-- Campo válido tanto para DNI (8 dígitos + letra) como para NIE (X/Y/Z + 7 dígitos + letra) -->
+    <label for="dni">DNI o NIE:</label><br>
+    <input id="dni" type="text" placeholder="Ej: 12345678Z o X1234567L" th:field="*{dni}" required><br>
+    <p th:if="${errorDni}" th:text="${errorDni}"></p><br>
+
+    <label for="correo">Correo electrónico:</label><br>
+    <input id="correo" type="email" placeholder="alumno@ejemplo.com" th:field="*{correo}" required><br>
+    <p th:if="${errorCorreo}" th:text="${errorCorreo}"></p><br>
+
+    <label for="password">Contraseña:</label><br>
+    <input id="password" type="password" placeholder="Elige una contraseña" th:field="*{password}" required><br>
+    <p th:if="${errorPassword}" th:text="${errorPassword}"></p><br>
+
+    <button type="submit">Registrar</button>
 </form>
+
+<hr>
+<p>¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión aquí</a></p>
+<p><a th:href="@{/}">Volver al inicio</a></p>
 </body>
 </html>

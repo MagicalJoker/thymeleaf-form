@@ -1,11 +1,27 @@
 <!DOCTYPE html>
-    <html lang="es" xmlns:th="http://www.thymeleaf.org">
-    <head>
-        <meta charset="utf-8">
-        <title>Inicio</title>
-    </head>
-    <body>
-        <h1>Click en el siguiente link para ingresar al formulario</h1>
-        <a th:href="@{/open}">Formulario Estudiante</a>
-    </body>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Portal de Alumnos - Inicio</title>
+</head>
+<body>
+<h1>Portal de Alumnos y Currículums</h1>
+<p>Selecciona una opción para continuar:</p>
+
+<!-- Opciones principales de acceso (Registro o Inicio de sesión) -->
+<ul>
+    <li><a th:href="@{/registro}">Registrarse como nuevo alumno</a></li>
+    <li><a th:href="@{/login}">Iniciar sesión</a></li>
+</ul>
+
+<!-- Si el alumno ya tiene sesión activa, mostramos accesos directos -->
+<div th:if="${sesionActiva}">
+    <hr>
+    <p>Ya tienes una sesión iniciada:</p>
+    <a th:href="@{/perfil}">Ir a mi perfil y currículum</a>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</div>
+</body>
 </html>
