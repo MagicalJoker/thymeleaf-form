@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Perfil y Currículum del Alumno</title>
+</head>
+<body>
+
+<!-- Cabecera con saludo y botón de cierre de sesión (POST /logout) -->
+<header>
+    <h1>Perfil de <span th:text="${alumno.nombreCompleto}">Alumno</span></h1>
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Cerrar sesión</button>
+    </form>
+</header>
+
+<!-- Mensajes flash tras guardar o validar -->
+<p th:if="${mensajeOk}" th:text="${mensajeOk}"></p>
+<p th:if="${errorCv}" th:text="${errorCv}"></p>
+
+<hr>
+
+<!-- ====================================================================== -->
+<!-- SECCIÓN 1: DATOS PERSONALES DEL ALUMNO (SOLO LECTURA)                  -->
+<!-- ====================================================================== -->
+<section>
+    <h2>Datos personales</h2>
+    <ul>
+        <li><strong>Nombre completo:</strong> <span th:text="${alumno.nombreCompleto}"></span></li>
+        <li><strong>DNI / NIE:</strong> <span th:text="${alumno.dni}"></span></li>
+        <li><strong>Fecha de nacimiento:</strong>
+            <span th:text="${#temporals.format(alumno.fecha, 'dd/MM/yyyy')}"></span></li>
+        <li><strong>Correo electrónico:</strong> <span th:text="${alumno.correo}"></span></li>
+    </ul>
+</section>
+
+<hr>
+
+<!-- ====================================================================== -->
+<!-- SECCIÓN 2: DATOS GENERALES DEL CURRÍCULUM                              -->
+<!-- ====================================================================== -->
+<section>
+    <h2>Datos generales del currículum</h2>
+    <form method="post" th:action="@{/perfil/curriculum}" th:object="${curriculum}">
+
+        <label for="sobreMi">Sobre mí:</label><br>
+        <textarea id="sobreMi" th:field="*{sobreMi}" rows="5" cols="60"
+                  placeholder="Cuéntanos brevemente tu perfil, intereses y objetivos profesionales..."></textarea>
+        <br><br>
+
+        <label for="aptitudes">Aptitudes:</label><br>
+        <textarea id="aptitudes" th:field="*{aptitudes}" rows="3" cols="60"
+                  placeholder="Ej: Java, Spring Boot, trabajo en equipo, resolución de problemas..."></textarea>
+        <br><br>
+
+        <label>
+            <input type="checkbox" th:field="*{carnetConducir}">
+            Tengo carnet de conducir
+        </label><br>
+
+        <label>
+            <input type="checkbox" th:field="*{cochePropio}">
+            Dispongo de coche propio
+        </label><br><br>
+
+        <button type="submit">Guardar datos del currículum</button>
+    </form>
+</section>
+
+<hr>
+
+<!-- ====================================================================== -->
+<!-- SECCIÓN 3: TITULACIONES (LISTADO DINÁMICO + AÑADIR/ELIMINAR)           -->
+<!-- ====================================================================== -->
+<section>
+    <h2>Titulaciones</h2>
+
+    <p th:if="${#lists.isEmpty(curriculum.titulaciones)}">Todavía no has añadido titulaciones.</p>
+
+    <table border="1" th:if="${!#lists.isEmpty(curriculum.titulaciones)}">
+        <thead>
+        <tr>
+            <th>Titulación</th>
+            <th>Centro</th>
+            <th>Año finalización</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="tit : ${curriculum.titulaciones}">
+            <td th:text="${tit.nombreTitulo}"></td>
+            <td th:text="${tit.centro != null and !#strings.isEmpty(tit.centro) ? tit.centro : '-'}"></td>
+            <td th:text="${tit.anioFinalizacion != null ? tit.anioFinalizacion : 'En curso'}"></td>
+            <td>
+                <form th:action="@{/perfil/titulacion/eliminar/{id}(id=${tit.id})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3>Añadir titulación</h3>
+    <form method="post" th:action="@{/perfil/titulacion/agregar}" th:object="${nuevaTitulacion}">
+        <label for="nombreTitulo">Nombre del título:</label><br>
+        <input id="nombreTitulo" type="text" th:field="*{nombreTitulo}"
+               placeholder="Ej: CFGS Desarrollo de Aplicaciones Web" required><br><br>
+
+        <label for="centro">Centro de estudios (opcional):</label><br>
+        <input id="centro" type="text" th:field="*{centro}" placeholder="Ej: IES Ejemplo"><br><br>
+
+        <label for="anioFinalizacion">Año de finalización (opcional):</label><br>
+        <input id="anioFinalizacion" type="number" min="1950" max="2100" th:field="*{anioFinalizacion}"
+               placeholder="Ej: 2026"><br><br>
+
+        <button type="submit">Añadir titulación</button>
+    </form>
+</section>
+
+<hr>
+
+<!-- ====================================================================== -->
+<!-- SECCIÓN 4: IDIOMAS (LISTADO DINÁMICO + AÑADIR/ELIMINAR)                -->
+<!-- ====================================================================== -->
+<section>
+    <h2>Idiomas</h2>
+
+    <p th:if="${#lists.isEmpty(curriculum.idiomas)}">Todavía no has añadido idiomas.</p>
+
+    <table border="1" th:if="${!#lists.isEmpty(curriculum.idiomas)}">
+        <thead>
+        <tr>
+            <th>Idioma</th>
+            <th>Nivel</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="idioma : ${curriculum.idiomas}">
+            <td th:text="${idioma.nombre}"></td>
+            <td th:text="${idioma.nivel}"></td>
+            <td>
+                <form th:action="@{/perfil/idioma/eliminar/{id}(id=${idioma.id})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3>Añadir idioma</h3>
+    <form method="post" th:action="@{/perfil/idioma/agregar}" th:object="${nuevoIdioma}">
+        <label for="idiomaNombre">Idioma:</label><br>
+        <input id="idiomaNombre" type="text" th:field="*{nombre}" placeholder="Ej: Inglés" required><br><br>
+
+        <label for="idiomaNivel">Nivel:</label><br>
+        <select id="idiomaNivel" th:field="*{nivel}" required>
+            <option value="">-- Selecciona un nivel --</option>
+            <option value="A1">A1</option>
+            <option value="A2">A2</option>
+            <option value="B1">B1</option>
+            <option value="B2">B2</option>
+            <option value="C1">C1</option>
+            <option value="C2">C2</option>
+            <option value="Nativo">Nativo</option>
+        </select><br><br>
+
+        <button type="submit">Añadir idioma</button>
+    </form>
+</section>
+
+<hr>
+
+<!-- ====================================================================== -->
+<!-- SECCIÓN 5: EXPERIENCIAS LABORALES PREVIAS                              -->
+<!-- ====================================================================== -->
+<section>
+    <h2>Experiencias laborales previas</h2>
+
+    <p th:if="${#lists.isEmpty(curriculum.experiencias)}">Todavía no has añadido experiencias laborales.</p>
+
+    <table border="1" th:if="${!#lists.isEmpty(curriculum.experiencias)}">
+        <thead>
+        <tr>
+            <th>Empresa</th>
+            <th>Puesto</th>
+            <th>Fecha de inicio</th>
+            <th>Fecha de fin</th>
+            <th>Descripción</th>
+            <th>Acción</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="exp : ${curriculum.experiencias}">
+            <td th:text="${exp.nombreEmpresa}"></td>
+            <td th:text="${exp.puesto}"></td>
+            <td th:text="${#temporals.format(exp.fechaInicio, 'dd/MM/yyyy')}"></td>
+            <td th:text="${exp.fechaFin != null ? #temporals.format(exp.fechaFin, 'dd/MM/yyyy') : 'Actualidad'}"></td>
+            <td th:text="${exp.descripcion != null and !#strings.isEmpty(exp.descripcion) ? exp.descripcion : '-'}"></td>
+            <td>
+                <form th:action="@{/perfil/experiencia/eliminar/{id}(id=${exp.id})}" method="post">
+                    <button type="submit">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <h3>Añadir experiencia laboral</h3>
+    <form method="post" th:action="@{/perfil/experiencia/agregar}" th:object="${nuevaExperiencia}">
+        <label for="nombreEmpresa">Nombre de la empresa:</label><br>
+        <input id="nombreEmpresa" type="text" th:field="*{nombreEmpresa}"
+               placeholder="Ej: Tech Solutions S.L." required><br><br>
+
+        <label for="puesto">Puesto:</label><br>
+        <input id="puesto" type="text" th:field="*{puesto}"
+               placeholder="Ej: Desarrollador Java Junior" required><br><br>
+
+        <label for="fechaInicio">Fecha de inicio:</label><br>
+        <input id="fechaInicio" type="date" th:field="*{fechaInicio}" required><br><br>
+
+        <label for="fechaFin">Fecha de fin (dejar vacío si trabajas aquí actualmente):</label><br>
+        <input id="fechaFin" type="date" th:field="*{fechaFin}"><br><br>
+
+        <label for="descripcion">Descripción (opcional):</label><br>
+        <textarea id="descripcion" th:field="*{descripcion}" rows="3" cols="60"
+                  placeholder="Principales funciones o tecnologías utilizadas..."></textarea><br><br>
+
+        <button type="submit">Añadir experiencia</button>
+    </form>
+</section>
+
+</body>
+</html>
