@@ -1,0 +1,10 @@
+# Compilación Maven
+target/
+
+# Base de datos local H2
+data/
+
+# Logs y temporales
+*.log
+.DS_Store
+Thumbs.db
