@@ -1,4 +1,121 @@
-label {
-    color: aliceblue;
-
+* {
+    box-sizing: border-box;
 }
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f7f7f8;
+    color: #18181b;
+    max-width: 420px;
+    margin: 48px auto;
+    padding: 0 16px;
+    line-height: 1, 5;
+}
+
+/* 
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, sans-serif;
+    background-color: #f7f7f8;
+    color: #18181b;
+    max-width: 420px;
+    margin: 48px auto;
+    padding: 0 16px;
+    line-height: 1.5;
+}
+
+h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+form {
+    background-color: #ffffff;
+    padding: 24px;
+    border: 1px solid #e4e4e7;
+    border-radius: 10px;
+}
+
+/* Evita que los <br> del HTML descompensen los márgenes 
+form br {
+    display: none;
+}
+
+label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #3f3f46;
+    margin-top: 14px;
+    margin-bottom: 6px;
+}
+
+label:first-of-type {
+    margin-top: 0;
+}
+
+input {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 0.95rem;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.15s ease;
+}
+
+input:focus {
+    border-color: #18181b;
+}
+
+/* Mensajes de error (errorDni, errorCorreo, errorPassword) 
+form p {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    color: #dc2626;
+}
+
+button[type="submit"] {
+    width: 100%;
+    margin-top: 20px;
+    padding: 11px;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ffffff;
+    background-color: #18181b;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button[type="submit"]:hover {
+    background-color: #27272a;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e4e4e7;
+    margin: 24px 0 16px;
+}
+
+body > p {
+    font-size: 0.875rem;
+    color: #52525b;
+    margin: 6px 0;
+}
+
+a {
+    color: #18181b;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+*/
