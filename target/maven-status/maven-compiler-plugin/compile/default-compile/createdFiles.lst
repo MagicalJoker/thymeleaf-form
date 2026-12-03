@@ -1,0 +1,5 @@
+com\springboot\model\Alumno.class
+com\springboot\controller\okController.class
+com\springboot\controller\AlumnoController.class
+com\springboot\Proyecto2Application.class
+com\springboot\controller\indexController.class
