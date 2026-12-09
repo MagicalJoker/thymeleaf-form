@@ -1,6 +1,6 @@
-package com.springboot.repository;
+package com.springboot.repositories;
 
-import com.springboot.model.Titulacion;
+import com.springboot.entities.Titulacion;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**

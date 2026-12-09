@@ -12,10 +12,10 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.view;
 
-import com.springboot.model.Alumno;
-import com.springboot.model.Curriculum;
-import com.springboot.repository.AlumnoRepository;
-import com.springboot.repository.CurriculumRepository;
+import com.springboot.entities.Alumno;
+import com.springboot.entities.Curriculum;
+import com.springboot.repositories.AlumnoRepository;
+import com.springboot.repositories.CurriculumRepository;
 import java.time.LocalDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;

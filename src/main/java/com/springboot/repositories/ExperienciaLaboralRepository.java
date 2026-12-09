@@ -1,6 +1,6 @@
-package com.springboot.repository;
+package com.springboot.repositories;
 
-import com.springboot.model.ExperienciaLaboral;
+import com.springboot.entities.ExperienciaLaboral;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**

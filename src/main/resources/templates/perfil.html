@@ -41,7 +41,7 @@
 <!-- ====================================================================== -->
 <section>
     <h2>Datos generales del currículum</h2>
-    <form method="post" th:action="@{/perfil/curriculum}" th:object="${curriculum}">
+    <form method="post" th:action="@{/perfil/curriculum}" th:object="${curriculumGeneral}">
 
         <label for="sobreMi">Sobre mí:</label><br>
         <textarea id="sobreMi" th:field="*{sobreMi}" rows="5" cols="60"

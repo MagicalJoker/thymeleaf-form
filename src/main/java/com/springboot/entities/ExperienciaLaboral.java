@@ -1,4 +1,4 @@
-package com.springboot.model;
+package com.springboot.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,26 +33,18 @@ public class ExperienciaLaboral {
     @Column(nullable = false)
     private LocalDate fechaInicio;
 
-    /**
-     * Puede ser null si el alumno sigue trabajando actualmente en esa empresa.
-     */
     @DateTimeFormat(iso = DateTimeFormat.ISO.DATE)
     private LocalDate fechaFin;
 
     @Column(length = 1000)
     private String descripcion;
 
-    /**
-     * Relación muchos a uno hacia el currículum propietario.
-     */
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "curriculum_id", nullable = false)
     private Curriculum curriculum;
 
     public ExperienciaLaboral() {
     }
-
-    // --- Getters y Setters ---
 
     public Long getId() {
         return id;

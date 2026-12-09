@@ -1,6 +1,6 @@
-package com.springboot.repository;
+package com.springboot.repositories;
 
-import com.springboot.model.Curriculum;
+import com.springboot.entities.Curriculum;
 import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -9,8 +9,5 @@ import org.springframework.data.jpa.repository.JpaRepository;
  */
 public interface CurriculumRepository extends JpaRepository<Curriculum, Long> {
 
-    /**
-     * Busca el currículum perteneciente al alumno con el id indicado.
-     */
     Optional<Curriculum> findByAlumnoId(Long alumnoId);
 }

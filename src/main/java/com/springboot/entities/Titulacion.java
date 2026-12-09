@@ -1,4 +1,4 @@
-package com.springboot.model;
+package com.springboot.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -11,33 +11,29 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 /**
- * Entidad JPA que representa un idioma y su nivel dentro de un {@link Curriculum}.
+ * Entidad JPA que representa una titulación académica asociada a un {@link Curriculum}.
  */
 @Entity
-@Table(name = "idiomas")
-public class Idioma {
+@Table(name = "titulaciones")
+public class Titulacion {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @Column(nullable = false)
-    private String nombre;
+    private String nombreTitulo;
 
-    @Column(nullable = false)
-    private String nivel;
+    private String centro;
 
-    /**
-     * Relación muchos a uno hacia el currículum propietario.
-     */
+    private Integer anioFinalizacion;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "curriculum_id", nullable = false)
     private Curriculum curriculum;
 
-    public Idioma() {
+    public Titulacion() {
     }
-
-    // --- Getters y Setters ---
 
     public Long getId() {
         return id;
@@ -47,20 +43,28 @@ public class Idioma {
         this.id = id;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getNombreTitulo() {
+        return nombreTitulo;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setNombreTitulo(String nombreTitulo) {
+        this.nombreTitulo = nombreTitulo;
     }
 
-    public String getNivel() {
-        return nivel;
+    public String getCentro() {
+        return centro;
     }
 
-    public void setNivel(String nivel) {
-        this.nivel = nivel;
+    public void setCentro(String centro) {
+        this.centro = centro;
+    }
+
+    public Integer getAnioFinalizacion() {
+        return anioFinalizacion;
+    }
+
+    public void setAnioFinalizacion(Integer anioFinalizacion) {
+        this.anioFinalizacion = anioFinalizacion;
     }
 
     public Curriculum getCurriculum() {
