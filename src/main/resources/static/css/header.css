@@ -11,18 +11,20 @@ header {
 }
 
 header nav {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 14px 20px;
+    position: relative;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 24px;
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
 header nav a {
     color: #ffffff;
     text-decoration: none;
-    font-size: 1rem;
+    font-size: 1.05rem;
     letter-spacing: 0.2px;
 }
 
@@ -40,8 +42,11 @@ header nav span strong {
 }
 
 header nav form {
-    margin-left: auto;
-    margin-bottom: 0;
+    position: absolute;
+    right: 24px;
+    top: 50%;
+    transform: translateY(-50%);
+    margin: 0;
 }
 
 header nav button {
@@ -62,4 +67,17 @@ header nav button:hover {
 
 header hr {
     display: none;
+}
+
+/* Evita que el botón se solape con el título en pantallas estrechas */
+@media (max-width: 768px) {
+    header nav {
+        justify-content: space-between;
+        flex-wrap: wrap;
+    }
+
+    header nav form {
+        position: static;
+        transform: none;
+    }
 }
