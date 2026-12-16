@@ -1,0 +1,65 @@
+header * {
+    box-sizing: border-box;
+}
+
+header {
+    width: 100%;
+    background-color: #0f2c59;
+    border-bottom: 3px solid #d97706;
+    font-family: system-ui, -apple-system, sans-serif;
+    color: #ffffff;
+}
+
+header nav {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 1rem;
+    letter-spacing: 0.2px;
+}
+
+header nav a:hover {
+    color: #fde68a;
+}
+
+header nav span {
+    font-size: 0.9rem;
+    color: #cbd5e1;
+}
+
+header nav span strong {
+    color: #fde68a;
+}
+
+header nav form {
+    margin-left: auto;
+    margin-bottom: 0;
+}
+
+header nav button {
+    padding: 7px 14px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #0f2c59;
+    background-color: #ffffff;
+    border: 1px solid #ffffff;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+header nav button:hover {
+    background-color: #f4f6f9;
+    border-color: #fde68a;
+}
+
+header hr {
+    display: none;
+}
