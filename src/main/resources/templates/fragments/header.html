@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<header th:fragment="cabecera(rol)">
+    <nav>
+        <a th:href="${rol == 'TUTOR'} ? @{/tutor} : (${rol == 'ALUMNO'} ? @{/perfil} : @{/})">
+            <strong>Altair - Gestión de Currículums</strong>
+        </a>
+
+        <span th:if="${rol == 'TUTOR'}"> | Perfil: <strong>Tutor</strong></span>
+        <span th:if="${rol == 'ALUMNO'}"> | Perfil: <strong>Alumno</strong></span>
+
+        <form th:if="${rol == 'TUTOR' or rol == 'ALUMNO'}" th:action="@{/logout}" method="post">
+            <button type="submit">Cerrar sesión</button>
+        </form>
+    </nav>
+    <hr>
+</header>
+
+</body>
+</html>

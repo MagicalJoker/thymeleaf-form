@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Currículum de ' + ${alumno.nombreCompleto}">Currículum del Alumno</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: cabecera('TUTOR')}"></div>
+
+<main>
+    <p><em><a th:href="@{/tutor/alumnos}">../ mis alumnos</a> &gt; <span th:text="${alumno.nombre}">Manuel</span></em></p>
+
+    <h1>Currículum de <span th:text="${alumno.nombreCompleto}">Manuel Martínez Gómez</span></h1>
+
+    <!-- 1. Datos generales -->
+    <details open>
+        <summary><strong>Datos generales</strong></summary>
+        <ul>
+            <li><strong>Nombre completo:</strong> <span th:text="${alumno.nombreCompleto}"></span></li>
+            <li><strong>DNI / NIE:</strong> <span th:text="${alumno.dni}"></span></li>
+            <li><strong>Fecha de nacimiento:</strong>
+                <span th:text="${#temporals.format(alumno.fecha, 'dd/MM/yyyy')}"></span></li>
+            <li><strong>Correo personal:</strong> <span th:text="${alumno.correo}"></span></li>
+            <li th:if="${alumno.correoCorporativo != null}">
+                <strong>Correo corporativo:</strong> <span th:text="${alumno.correoCorporativo}"></span>
+            </li>
+            <li><strong>Sobre mí:</strong>
+                <span th:text="${curriculum.sobreMi != null and !#strings.isEmpty(curriculum.sobreMi) ? curriculum.sobreMi : 'Sin especificar'}"></span>
+            </li>
+            <li><strong>Aptitudes:</strong>
+                <span th:text="${curriculum.aptitudes != null and !#strings.isEmpty(curriculum.aptitudes) ? curriculum.aptitudes : 'Sin especificar'}"></span>
+            </li>
+        </ul>
+    </details>
+
+    <br>
+
+    <!-- 2. Titulaciones -->
+    <details open>
+        <summary><strong>Titulaciones</strong></summary>
+        <p th:if="${#lists.isEmpty(curriculum.titulaciones)}">Sin titulaciones registradas.</p>
+        <ul th:if="${!#lists.isEmpty(curriculum.titulaciones)}">
+            <li th:each="tit : ${curriculum.titulaciones}">
+                <strong th:text="${tit.nombreTitulo}"></strong>
+                <span th:if="${tit.centro != null and !#strings.isEmpty(tit.centro)}"
+                      th:text="' - ' + ${tit.centro}"></span>
+                <span th:if="${tit.anioFinalizacion != null}"
+                      th:text="' (' + ${tit.anioFinalizacion} + ')'"></span>
+            </li>
+        </ul>
+    </details>
+
+    <br>
+
+    <!-- 3. Movilidad -->
+    <details open>
+        <summary><strong>Movilidad</strong></summary>
+        <ul>
+            <li><strong>Carnet de conducir:</strong>
+                <span th:text="${curriculum.carnetConducir ? 'Sí' : 'No'}"></span></li>
+            <li><strong>Vehículo propio:</strong>
+                <span th:text="${curriculum.cochePropio ? 'Sí' : 'No'}"></span></li>
+        </ul>
+    </details>
+
+    <br>
+
+    <!-- 4. Idiomas -->
+    <details open>
+        <summary><strong>Idiomas</strong></summary>
+        <p th:if="${#lists.isEmpty(curriculum.idiomas)}">Sin idiomas registrados.</p>
+        <ul th:if="${!#lists.isEmpty(curriculum.idiomas)}">
+            <li th:each="idioma : ${curriculum.idiomas}">
+                <strong th:text="${idioma.nombre}"></strong>: <span th:text="${idioma.nivel}"></span>
+            </li>
+        </ul>
+    </details>
+
+    <br>
+
+    <!-- 5. Experiencias laborales previas (si el alumno ha registrado alguna) -->
+    <details th:if="${!#lists.isEmpty(curriculum.experiencias)}">
+        <summary><strong>Experiencias laborales previas</strong></summary>
+        <ul>
+            <li th:each="exp : ${curriculum.experiencias}">
+                <strong th:text="${exp.puesto}"></strong> en <strong th:text="${exp.nombreEmpresa}"></strong>
+                (<span th:text="${#temporals.format(exp.fechaInicio, 'dd/MM/yyyy')}"></span> -
+                <span th:text="${exp.fechaFin != null ? #temporals.format(exp.fechaFin, 'dd/MM/yyyy') : 'Actualidad'}"></span>)
+                <span th:if="${exp.descripcion != null and !#strings.isEmpty(exp.descripcion)}"
+                      th:text="': ' + ${exp.descripcion}"></span>
+            </li>
+        </ul>
+    </details>
+</main>
+
+<div th:replace="~{fragments/footer :: pie}"></div>
+
+</body>
+</html>

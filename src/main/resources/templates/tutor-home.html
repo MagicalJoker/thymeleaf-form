@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel del Tutor - Altair</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: cabecera('TUTOR')}"></div>
+
+<main>
+    <p><strong><u>Bienvenido <span th:text="${tutor.nombreCompleto}">Don Tutor</span></u></strong></p>
+
+    <p th:if="${clase != null}">
+        Clase asignada: <strong th:text="${clase.nombre}">2º DAW</strong>
+        (<span th:text="${clase.cursoAcademico}">2025/2026</span>)
+    </p>
+
+    <details open>
+        <summary><strong>Gestión de Currículums</strong></summary>
+        <ul>
+            <li><a th:href="@{/tutor/alumnos}"><em>Mis alumnos</em></a></li>
+        </ul>
+    </details>
+</main>
+
+<div th:replace="~{fragments/footer :: pie}"></div>
+
+</body>
+</html>

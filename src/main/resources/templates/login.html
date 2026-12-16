@@ -2,30 +2,68 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Iniciar Sesión</title>
+    <title>Inicio de Sesión - Altair</title>
 </head>
 <body>
-<h1>Iniciar sesión</h1>
 
-<!-- Mensaje de éxito cuando el alumno acaba de completar el registro -->
-<p th:if="${mensajeRegistro}" th:text="${mensajeRegistro}"></p>
+<div th:replace="~{fragments/header :: cabecera('PUBLICO')}"></div>
 
-<!-- Mensaje de error si el correo o la contraseña no coinciden -->
-<p th:if="${errorLogin}" th:text="${errorLogin}"></p>
+<main>
+    <h1>INICIO DE SESIÓN</h1>
 
-<form method="post" th:action="@{/login}" th:object="${loginDto}">
-    <label for="correo">Correo electrónico:</label><br>
-    <input id="correo" type="email" th:field="*{correo}"
-           placeholder="alumno@ejemplo.com" required><br><br>
+    <p th:if="${mensajeRegistro}" th:text="${mensajeRegistro}"></p>
 
-    <label for="password">Contraseña:</label><br>
-    <input id="password" type="password" th:field="*{password}" placeholder="Tu contraseña" required><br><br>
+    <!-- Bloque 1: Acceso de Tutor Altair -->
+    <details th:open="${rolActivo == 'TUTOR'}">
+        <summary><strong>Tutor Altair</strong></summary>
 
-    <button type="submit">Entrar</button>
-</form>
+        <p th:if="${errorLoginTutor}" th:text="${errorLoginTutor}"></p>
 
-<hr>
-<p>¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a></p>
-<p><a th:href="@{/}">Volver al inicio</a></p>
+        <form method="post" th:action="@{/login}" th:object="${loginDto}">
+            <input type="hidden" name="rol" value="TUTOR">
+
+            <label for="correoTutor">Correo:</label><br>
+            <input id="correoTutor" type="email" th:field="*{correo}"
+                   placeholder="tutor@altair.edu" required><br><br>
+
+            <label for="passwordTutor">Contraseña:</label><br>
+            <input id="passwordTutor" type="password" th:field="*{password}"
+                   placeholder="Tu contraseña" required><br><br>
+
+            <button type="submit">Iniciar sesión</button>
+        </form>
+    </details>
+
+    <br>
+
+    <!-- Bloque 2: Acceso de Alumno Altair -->
+    <details th:open="${rolActivo == null or rolActivo == 'ALUMNO'}">
+        <summary><strong>Alumno Altair</strong></summary>
+
+        <p th:if="${errorLoginAlumno}" th:text="${errorLoginAlumno}"></p>
+
+        <form method="post" th:action="@{/login}" th:object="${loginDto}">
+            <input type="hidden" name="rol" value="ALUMNO">
+
+            <label for="correoAlumno">Correo:</label><br>
+            <input id="correoAlumno" type="email" th:field="*{correo}"
+                   placeholder="alumno@ejemplo.com" required><br><br>
+
+            <label for="passwordAlumno">Contraseña:</label><br>
+            <input id="passwordAlumno" type="password" th:field="*{password}"
+                   placeholder="Tu contraseña" required><br><br>
+
+            <button type="submit">Iniciar sesión</button>
+        </form>
+
+        <p>¿No tienes cuenta? <a th:href="@{/registro}">Regístrate aquí</a></p>
+    </details>
+
+    <hr>
+    <p><a th:href="@{/}">Volver al inicio</a></p>
+</main>
+
+<div th:replace="~{fragments/footer :: pie}"></div>
+
 </body>
 </html>

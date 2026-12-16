@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis Alumnos - Tutor Altair</title>
+</head>
+<body>
+
+<div th:replace="~{fragments/header :: cabecera('TUTOR')}"></div>
+
+<main>
+    <p><em><a th:href="@{/tutor}">inicio</a> &gt; mis alumnos</em></p>
+
+    <h1>Mis alumnos</h1>
+
+    <table th:if="${!paginaAlumnos.empty}">
+        <thead>
+        <tr>
+            <th>Apellidos</th>
+            <th>Nombre</th>
+            <th>Currículum</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="al : ${paginaAlumnos.content}">
+            <td th:text="${al.apellido1 + ' ' + al.apellido2}">Martínez Gómez</td>
+            <td th:text="${al.nombre}">Manuel</td>
+            <td>
+                <a th:href="@{/tutor/alumnos/{id}/cv(id=${al.id})}"><strong>CV</strong></a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${paginaAlumnos.empty}">No hay alumnos matriculados todavía en tu clase.</p>
+
+    <nav th:if="${paginaAlumnos.totalPages > 0}">
+        <a th:if="${paginaAlumnos.hasPrevious()}"
+           th:href="@{/tutor/alumnos(page=${paginaAlumnos.number - 1})}">&laquo; Anterior</a>
+
+        <span>
+            Página <span th:text="${paginaAlumnos.number + 1}">1</span> /
+            <span th:text="${paginaAlumnos.totalPages}">1</span>
+        </span>
+
+        <a th:if="${paginaAlumnos.hasNext()}"
+           th:href="@{/tutor/alumnos(page=${paginaAlumnos.number + 1})}">Siguiente &raquo;</a>
+    </nav>
+</main>
+
+<div th:replace="~{fragments/footer :: pie}"></div>
+
+</body>
+</html>
