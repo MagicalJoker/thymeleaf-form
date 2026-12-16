@@ -5,18 +5,15 @@ import com.springboot.dtos.LoginDto;
 import com.springboot.dtos.RegistroAlumnoDto;
 import com.springboot.entities.Alumno;
 import com.springboot.repositories.AlumnoRepository;
+import com.springboot.repositories.ClaseRepository;
+import com.springboot.utils.DocumentoValidator;
+import com.springboot.utils.PersonaUtils;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
-
-import com.springboot.repositories.ClaseRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-/**
- * Capa de servicio encargada de la lógica de negocio relacionada con {@link Alumno}:
- * validaciones de registro, autenticación y proyección hacia DTOs de perfil.
- */
 @Service
 @Transactional
 public class AlumnoService {
@@ -29,21 +26,13 @@ public class AlumnoService {
         this.claseRepository = claseRepository;
     }
 
-    /**
-     * Valida los datos del DTO de registro y guarda un nuevo alumno en H2 si todo es correcto.
-     *
-     * @param dto datos enviados desde el formulario de registro
-     * @return mapa de errores por campo (vacío si el registro se completó correctamente)
-     */
     public Map<String, String> registrarAlumno(RegistroAlumnoDto dto) {
-        String documentoNormalizado = dto.getDni() != null ? dto.getDni().trim().toUpperCase() : "";
-        String correoNormalizado = dto.getCorreo() != null ? dto.getCorreo().trim().toLowerCase() : "";
-        dto.setDni(documentoNormalizado);
-        dto.setCorreo(correoNormalizado);
+        String documentoNormalizado = PersonaUtils.normalizarDocumento(dto.dni());
+        String correoNormalizado = PersonaUtils.normalizarCorreo(dto.correo());
 
         Map<String, String> errores = new LinkedHashMap<>();
 
-        if (!Alumno.esDocumentoValido(documentoNormalizado)) {
+        if (!DocumentoValidator.esDocumentoValido(documentoNormalizado)) {
             errores.put("errorDni", "DNI o NIE no válido");
         } else if (alumnoRepository.existsByDni(documentoNormalizado)) {
             errores.put("errorDni", "Ya existe un alumno registrado con ese DNI o NIE");
@@ -55,19 +44,19 @@ public class AlumnoService {
             errores.put("errorCorreo", "Ya existe una cuenta registrada con ese correo");
         }
 
-        if (dto.getPassword() == null || dto.getPassword().isBlank()) {
+        if (dto.password() == null || dto.password().isBlank()) {
             errores.put("errorPassword", "La contraseña no puede estar vacía");
         }
 
         if (errores.isEmpty()) {
             Alumno nuevoAlumno = new Alumno(
-                    dto.getNombre(),
-                    dto.getApellido1(),
-                    dto.getApellido2(),
-                    dto.getFecha(),
+                    dto.nombre() != null ? dto.nombre().trim() : "",
+                    dto.apellido1() != null ? dto.apellido1().trim() : "",
+                    dto.apellido2() != null ? dto.apellido2().trim() : "",
+                    dto.fecha(),
                     documentoNormalizado,
                     correoNormalizado,
-                    dto.getPassword());
+                    dto.password());
 
             claseRepository.findAll().stream().findFirst().ifPresent(nuevoAlumno::setClase);
             alumnoRepository.save(nuevoAlumno);
@@ -76,30 +65,24 @@ public class AlumnoService {
         return errores;
     }
 
-    /**
-     * Verifica las credenciales de inicio de sesión.
-     *
-     * @param loginDto correo y contraseña introducidos
-     * @return ID del alumno autenticado si las credenciales son válidas
-     */
     @Transactional(readOnly = true)
     public Optional<Long> autenticar(LoginDto loginDto) {
-        String correoLimpio = loginDto.getCorreo() != null ? loginDto.getCorreo().trim().toLowerCase() : "";
+        String correoLimpio = PersonaUtils.normalizarCorreo(loginDto.correo());
         return alumnoRepository.findByCorreoIgnoreCase(correoLimpio)
-                .filter(alumno -> alumno.getPassword().equals(loginDto.getPassword()))
+                .filter(alumno -> alumno.getPassword().equals(loginDto.password()))
                 .map(Alumno::getId);
     }
 
-    /**
-     * Obtiene los datos públicos/personales de un alumno convertidos a {@link AlumnoPerfilDto}.
-     */
     @Transactional(readOnly = true)
     public Optional<AlumnoPerfilDto> obtenerPerfilPorId(Long alumnoId) {
         return alumnoRepository.findById(alumnoId)
                 .map(alumno -> new AlumnoPerfilDto(
-                        alumno.getNombreCompleto(),
+                        alumno.getNombre(),
+                        PersonaUtils.formatearNombreCompleto(
+                                alumno.getNombre(), alumno.getApellido1(), alumno.getApellido2()),
                         alumno.getDni(),
                         alumno.getFecha(),
-                        alumno.getCorreo()));
+                        alumno.getCorreo(),
+                        alumno.getCorreoCorporativo()));
     }
 }

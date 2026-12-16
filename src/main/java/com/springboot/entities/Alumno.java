@@ -78,7 +78,7 @@ public class Alumno {
     }
 
     public Alumno(String nombre, String apellido1, String apellido2, LocalDate fecha, String dni, String correo,
-            String password) {
+                  String password) {
         this.nombre = nombre;
         this.apellido1 = apellido1;
         this.apellido2 = apellido2;
@@ -87,21 +87,6 @@ public class Alumno {
         this.correo = correo;
         this.password = password;
     }
-
-    @PrePersist
-    @PreUpdate
-    private void normalizarCamposAntesDeGuardar() {
-        if (this.dni != null) {
-            this.dni = this.dni.trim().toUpperCase();
-        }
-        if (this.correo != null) {
-            this.correo = this.correo.trim().toLowerCase();
-        }
-        if (this.correoCorporativo != null) {
-            this.correoCorporativo = this.correoCorporativo.trim().toLowerCase();
-        }
-    }
-
     // --- Getters y Setters ---
 
     public Long getId() {
@@ -192,53 +177,5 @@ public class Alumno {
         this.curriculum = curriculum;
     }
 
-    // --- Métodos de dominio ---
 
-    public String getNombreCompleto() {
-        return String.format("%s %s %s",
-                nombre != null ? nombre : "",
-                apellido1 != null ? apellido1 : "",
-                apellido2 != null ? apellido2 : "").trim();
-    }
-
-    /**
-     * Comprueba si el documento propio del alumno es un DNI o NIE válido.
-     */
-    public boolean tieneDocumentoValido() {
-        return esDocumentoValido(this.dni);
-    }
-
-    /**
-     * Valida de forma estática si una cadena corresponde a un DNI o NIE español válido.
-     * Reutilizable desde la capa de servicios antes de construir la entidad.
-     */
-    public static boolean esDocumentoValido(String documento) {
-        if (documento == null) {
-            return false;
-        }
-
-        String doc = documento.trim().toUpperCase();
-        String parteNumerica;
-
-        if (doc.matches("^[0-9]{8}[A-Z]$")) {
-            parteNumerica = doc.substring(0, 8);
-        } else if (doc.matches("^[XYZ][0-9]{7}[A-Z]$")) {
-            char prefijo = switch (doc.charAt(0)) {
-                case 'X' -> '0';
-                case 'Y' -> '1';
-                case 'Z' -> '2';
-                default -> throw new IllegalStateException("Prefijo NIE inesperado: " + doc.charAt(0));
-            };
-            parteNumerica = prefijo + doc.substring(1, 8);
-        } else {
-            return false;
-        }
-
-        String letras = "TRWAGMYFPDXBNJZSQVHLCKE";
-        int numero = Integer.parseInt(parteNumerica);
-        char letraEsperada = letras.charAt(numero % 23);
-        char letraIntroducida = doc.charAt(8);
-
-        return letraEsperada == letraIntroducida;
-    }
 }

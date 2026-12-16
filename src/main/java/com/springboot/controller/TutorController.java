@@ -1,9 +1,10 @@
 package com.springboot.controller;
 
-import com.springboot.entities.Alumno;
-import com.springboot.entities.Clase;
+import com.springboot.dtos.AlumnoPerfilDto;
+import com.springboot.dtos.AlumnoResumenDto;
+import com.springboot.dtos.ClaseDto;
+import com.springboot.dtos.TutorPerfilDto;
 import com.springboot.entities.Curriculum;
-import com.springboot.entities.Tutor;
 import com.springboot.services.CurriculumService;
 import com.springboot.services.TutorService;
 import jakarta.servlet.http.HttpSession;
@@ -30,13 +31,14 @@ public class TutorController {
 
     @GetMapping
     public String panelTutor(HttpSession session, Model model) {
-        Optional<Tutor> tutorOpt = obtenerTutorValidoEnSesion(session);
-        if (tutorOpt.isEmpty()) {
+        Optional<Long> tutorIdOpt = obtenerTutorIdValidoEnSesion(session);
+        if (tutorIdOpt.isEmpty()) {
             return "redirect:/login";
         }
 
-        Tutor tutor = tutorOpt.get();
-        Clase clase = tutorService.obtenerClaseDeTutor(tutor.getId()).orElse(null);
+        Long tutorId = tutorIdOpt.get();
+        TutorPerfilDto tutor = tutorService.obtenerPerfilPorId(tutorId).orElseThrow();
+        ClaseDto clase = tutorService.obtenerClaseDeTutor(tutorId).orElse(null);
 
         model.addAttribute("tutor", tutor);
         model.addAttribute("clase", clase);
@@ -49,14 +51,19 @@ public class TutorController {
             HttpSession session,
             Model model) {
 
-        Optional<Tutor> tutorOpt = obtenerTutorValidoEnSesion(session);
-        if (tutorOpt.isEmpty()) {
+        Optional<Long> tutorIdOpt = obtenerTutorIdValidoEnSesion(session);
+        if (tutorIdOpt.isEmpty()) {
             return "redirect:/login";
         }
 
-        Tutor tutor = tutorOpt.get();
-        Page<Alumno> paginaAlumnos = tutorService.listarAlumnosPaginados(tutor.getId(), page, 5);
+        Long tutorId = tutorIdOpt.get();
+        Page<AlumnoResumenDto> paginaAlumnos = tutorService.listarAlumnosPaginados(tutorId, page, 5);
 
+        if (paginaAlumnos.getTotalPages() > 0 && page >= paginaAlumnos.getTotalPages()) {
+            return "redirect:/tutor/alumnos?page=" + (paginaAlumnos.getTotalPages() - 1);
+        }
+
+        TutorPerfilDto tutor = tutorService.obtenerPerfilPorId(tutorId).orElseThrow();
         model.addAttribute("tutor", tutor);
         model.addAttribute("paginaAlumnos", paginaAlumnos);
         return "tutor-alumnos";
@@ -68,35 +75,35 @@ public class TutorController {
             HttpSession session,
             Model model) {
 
-        Optional<Tutor> tutorOpt = obtenerTutorValidoEnSesion(session);
-        if (tutorOpt.isEmpty()) {
+        Optional<Long> tutorIdOpt = obtenerTutorIdValidoEnSesion(session);
+        if (tutorIdOpt.isEmpty()) {
             return "redirect:/login";
         }
 
-        Tutor tutor = tutorOpt.get();
-        Optional<Alumno> alumnoOpt = tutorService.obtenerAlumnoDeTutor(tutor.getId(), alumnoId);
+        Long tutorId = tutorIdOpt.get();
+        Optional<AlumnoPerfilDto> alumnoOpt = tutorService.obtenerAlumnoDeTutor(tutorId, alumnoId);
         if (alumnoOpt.isEmpty()) {
             return "redirect:/tutor/alumnos";
         }
 
-        Alumno alumno = alumnoOpt.get();
-        Curriculum curriculum = curriculumService.obtenerOCrearCurriculum(alumno.getId());
+        TutorPerfilDto tutor = tutorService.obtenerPerfilPorId(tutorId).orElseThrow();
+        Curriculum curriculum = curriculumService.obtenerOCrearCurriculum(alumnoId);
 
         model.addAttribute("tutor", tutor);
-        model.addAttribute("alumno", alumno);
+        model.addAttribute("alumno", alumnoOpt.get());
         model.addAttribute("curriculum", curriculum);
         return "tutor-alumno-cv";
     }
 
-    private Optional<Tutor> obtenerTutorValidoEnSesion(HttpSession session) {
+    private Optional<Long> obtenerTutorIdValidoEnSesion(HttpSession session) {
         Object idObj = session.getAttribute(AlumnoController.SESSION_TUTOR_ID);
         if (!(idObj instanceof Long tutorId)) {
             return Optional.empty();
         }
-        Optional<Tutor> tutorOpt = tutorService.obtenerPorId(tutorId);
-        if (tutorOpt.isEmpty()) {
+        if (tutorService.obtenerPerfilPorId(tutorId).isEmpty()) {
             session.invalidate();
+            return Optional.empty();
         }
-        return tutorOpt;
+        return Optional.of(tutorId);
     }
 }

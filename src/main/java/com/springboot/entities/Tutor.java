@@ -7,8 +7,6 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.OneToOne;
-import jakarta.persistence.PrePersist;
-import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 
 /**
@@ -44,10 +42,6 @@ public class Tutor {
     @Column(nullable = false)
     private String password;
 
-    /**
-     * Lado inverso de la relación 1:1 con Clase.
-     * Un tutor solo puede dirigir una única clase.
-     */
     @OneToOne(mappedBy = "tutor", fetch = FetchType.LAZY)
     private Clase clase;
 
@@ -63,41 +57,6 @@ public class Tutor {
         this.apellido2 = apellido2;
         this.iniciales = iniciales;
         this.password = password;
-    }
-
-    @PrePersist
-    @PreUpdate
-    private void normalizarCamposAntesDeGuardar() {
-        if (this.dni != null) {
-            this.dni = this.dni.trim().toUpperCase();
-        }
-        if (this.correoPersonal != null) {
-            this.correoPersonal = this.correoPersonal.trim().toLowerCase();
-        }
-        if (this.iniciales == null || this.iniciales.isBlank()) {
-            this.iniciales = generarIniciales();
-        } else {
-            this.iniciales = this.iniciales.trim().toUpperCase();
-        }
-    }
-
-    private String generarIniciales() {
-        StringBuilder sb = new StringBuilder();
-        if (nombre != null && !nombre.isBlank()) sb.append(nombre.trim().charAt(0));
-        if (apellido1 != null && !apellido1.isBlank()) sb.append(apellido1.trim().charAt(0));
-        if (apellido2 != null && !apellido2.isBlank()) sb.append(apellido2.trim().charAt(0));
-        return sb.toString().toUpperCase();
-    }
-
-    public String getNombreCompleto() {
-        return String.format("%s %s %s",
-                nombre != null ? nombre : "",
-                apellido1 != null ? apellido1 : "",
-                apellido2 != null ? apellido2 : "").trim();
-    }
-
-    public boolean tieneDocumentoValido() {
-        return Alumno.esDocumentoValido(this.dni);
     }
 
     // --- Getters y Setters ---

@@ -99,9 +99,6 @@ public class Curriculum {
 
     public void setCarnetConducir(boolean carnetConducir) {
         this.carnetConducir = carnetConducir;
-        if (!carnetConducir) {
-            this.cochePropio = false;
-        }
     }
 
     public boolean isCochePropio() {
@@ -109,7 +106,7 @@ public class Curriculum {
     }
 
     public void setCochePropio(boolean cochePropio) {
-        this.cochePropio = this.carnetConducir && cochePropio;
+        this.cochePropio = cochePropio;
     }
 
     public List<Titulacion> getTitulaciones() {
