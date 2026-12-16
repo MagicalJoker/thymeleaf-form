@@ -8,6 +8,8 @@ import com.springboot.repositories.AlumnoRepository;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.Optional;
+
+import com.springboot.repositories.ClaseRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,9 +22,11 @@ import org.springframework.transaction.annotation.Transactional;
 public class AlumnoService {
 
     private final AlumnoRepository alumnoRepository;
+    private final ClaseRepository claseRepository;
 
-    public AlumnoService(AlumnoRepository alumnoRepository) {
+    public AlumnoService(AlumnoRepository alumnoRepository, ClaseRepository claseRepository) {
         this.alumnoRepository = alumnoRepository;
+        this.claseRepository = claseRepository;
     }
 
     /**
@@ -64,6 +68,8 @@ public class AlumnoService {
                     documentoNormalizado,
                     correoNormalizado,
                     dto.getPassword());
+
+            claseRepository.findAll().stream().findFirst().ifPresent(nuevoAlumno::setClase);
             alumnoRepository.save(nuevoAlumno);
         }
 

@@ -12,6 +12,9 @@ import jakarta.persistence.PreUpdate;
 import jakarta.persistence.Table;
 import java.time.LocalDate;
 import org.springframework.format.annotation.DateTimeFormat;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
 
 /**
  * Entidad JPA que representa a un alumno registrado en la aplicación.
@@ -51,6 +54,9 @@ public class Alumno {
     @Column(nullable = false, unique = true)
     private String correo;
 
+    @Column(unique = true)
+    private String correoCorporativo;
+
     /**
      * Contraseña de acceso del alumno (en texto plano por petición didáctica).
      * En producción debe almacenarse siempre cifrada con BCryptPasswordEncoder.
@@ -63,6 +69,10 @@ public class Alumno {
      */
     @OneToOne(mappedBy = "alumno", cascade = CascadeType.ALL, orphanRemoval = true)
     private Curriculum curriculum;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "clase_id")
+    private Clase clase;
 
     public Alumno() {
     }
@@ -86,6 +96,9 @@ public class Alumno {
         }
         if (this.correo != null) {
             this.correo = this.correo.trim().toLowerCase();
+        }
+        if (this.correoCorporativo != null) {
+            this.correoCorporativo = this.correoCorporativo.trim().toLowerCase();
         }
     }
 
@@ -145,6 +158,22 @@ public class Alumno {
 
     public void setCorreo(String correo) {
         this.correo = correo;
+    }
+
+    public String getCorreoCorporativo() {
+        return correoCorporativo;
+    }
+
+    public void setCorreoCorporativo(String correoCorporativo) {
+        this.correoCorporativo = correoCorporativo;
+    }
+
+    public Clase getClase() {
+        return clase;
+    }
+
+    public void setClase(Clase clase) {
+        this.clase = clase;
     }
 
     public String getPassword() {

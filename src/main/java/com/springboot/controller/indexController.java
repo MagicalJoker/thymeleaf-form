@@ -26,12 +26,13 @@ public class indexController {
     public String abrir(HttpSession session, Model model) {
         // Comprobamos si en la sesión ya existe el ID del alumno autenticado.
         // Si no es null, significa que el usuario ya inició sesión previamente.
-        boolean sesionActiva = session.getAttribute(AlumnoController.SESSION_ALUMNO_ID) != null;
+        boolean sesionAlumno = session.getAttribute(AlumnoController.SESSION_ALUMNO_ID) != null;
+        boolean sesionTutor = session.getAttribute(AlumnoController.SESSION_TUTOR_ID) != null;
 
         // Enviamos ese booleano a index.html para que th:if="${sesionActiva}" muestre
         // el botón de acceso directo a su perfil y el botón de cerrar sesión.
-        model.addAttribute("sesionActiva", sesionActiva);
-
+        model.addAttribute("sesionActiva", sesionAlumno);
+        model.addAttribute("sesionTutorActiva", sesionTutor);
         return "index";
     }
 }
