@@ -59,26 +59,26 @@ public class DataInitializer {
 
             List<Alumno> guardados = alumnoRepository.saveAll(alumnosDemo);
 
-            // Currículum precargado para el primer alumno (Manuel)
-            Alumno manuel = guardados.get(0);
-            Curriculum cvManuel = new Curriculum(manuel);
-            cvManuel.setSobreMi("Estudiante de 2º de DAW apasionado por el desarrollo backend con Java y Spring Boot.");
-            cvManuel.setAptitudes("Java, Spring MVC, Thymeleaf, SQL, Git");
-            cvManuel.setCarnetConducir(true);
-            cvManuel.setCochePropio(false);
+            // Currículum precargado para el primer alumno
+            Alumno primerAlumno = guardados.get(0);
+            Curriculum cvPrimerAlumno = new Curriculum(primerAlumno);
+            cvPrimerAlumno.setSobreMi("Estudiante de 2º de DAW apasionado por el desarrollo backend con Java y Spring Boot.");
+            cvPrimerAlumno.setAptitudes("Java, Spring MVC, Thymeleaf, SQL, Git");
+            cvPrimerAlumno.setCarnetConducir(true);
+            cvPrimerAlumno.setCochePropio(false);
 
             Titulacion tit = new Titulacion();
             tit.setNombreTitulo("CFGS Desarrollo de Aplicaciones Web");
             tit.setCentro("Centro Educativo Altair");
             tit.setAnioFinalizacion(2026);
-            cvManuel.agregarTitulacion(tit);
+            cvPrimerAlumno.agregarTitulacion(tit);
 
             Idioma idioma = new Idioma();
             idioma.setNombre("Inglés");
             idioma.setNivel("B2");
-            cvManuel.agregarIdioma(idioma);
+            cvPrimerAlumno.agregarIdioma(idioma);
 
-            curriculumRepository.save(cvManuel);
+            curriculumRepository.save(cvPrimerAlumno);
         };
     }
 
